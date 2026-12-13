@@ -1,64 +1,43 @@
-#include <iostream>
-using namespace std;
+import java.util.Scanner;
 
-class BubbleSorter {
-private:
-    int* arr;
-    int n;
-    long long swaps;
+public class FourthTask {
+    static void quickSort(int[] arr, int left, int right) {
+        if (left >= right) return;
 
-public:
-    BubbleSorter(int* data, int size) {
-        n = size;
-        arr = new int[n];
-        for (int i = 0; i < n; i++) arr[i] = data[i];
-        swaps = 0;
-    }
+        int pivot = arr[left + (right - left) / 2];
+        int i = left, j = right;
 
-    ~BubbleSorter() {
-        delete[] arr;
-    }
+        while (i <= j) {
+            while (arr[i] < pivot) i++;
+            while (arr[j] > pivot) j--;
 
-    void sort() {
-        for (int i = 0; i < n - 1; i++) {
-            bool swapped = false;
-            for (int j = 0; j < n - 1 - i; j++) {
-                if (arr[j] > arr[j + 1]) {
-                    int temp = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = temp;
-                    swaps++;
-                    swapped = true;
-                }
+            if (i <= j) {
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+                i++;
+                j--;
             }
-            if (!swapped) break;
         }
+
+        quickSort(arr, left, j);
+        quickSort(arr, i, right);
     }
 
-    void print() {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
         for (int i = 0; i < n; i++) {
-            if (i > 0) cout << ' ';
-            cout << arr[i];
+            arr[i] = sc.nextInt();
         }
-        cout << '\n';
+
+        quickSort(arr, 0, n - 1);
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + (i == n - 1 ? "" : " "));
+        }
+        System.out.println();
     }
-
-    long long getSwaps() { return swaps; }
-};
-
-int main() {
-    int n;
-    cin >> n;
-
-    int* data = new int[n];
-    for (int i = 0; i < n; i++) cin >> data[i];
-
-    BubbleSorter sorter(data, n);
-    sorter.sort();
-
-    sorter.print();
-    cout << "Swaps: " << sorter.getSwaps() << '\n';
-
-    delete[] data;
-    return 0;
 }
